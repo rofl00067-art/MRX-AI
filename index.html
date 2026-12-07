@@ -127,20 +127,56 @@ footer {
     color: #68758a;
     border-top: 1px solid #20283b;
 }
-</style>
+</style>.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #10101c;
+    border-bottom: 1px solid #292940;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #8b5cf6;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.main-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.main-header nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.main-header nav a:hover {
+    color: #a78bfa;
+}
 </head>
 
 <body>
 
 <header>
-    <div class="logo">MRX AI</div>
+   <header class="main-header">
+    <a class="logo" href="index.html">MRX AI</a>
 
     <nav>
         <a href="index.html">Главная</a>
         <a href="chat.html">AI Chat</a>
+        <a href="profile.html">Профиль</a>
         <a href="about.html">О проекте</a>
         <a href="login.html">Войти</a>
     </nav>
+</header>
+
 </header>
 
 <section class="hero">

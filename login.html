@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRX AI — Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b14;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login {
+    width: 90%;
+    max-width: 420px;
+    background: #111827;
+    border: 1px solid #26334b;
+    padding: 40px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.logo {
+    color: #4da6ff;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin-bottom: 12px;
+}
+
+p {
+    color: #8998ae;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #080b14;
+    border: 1px solid #26334b;
+    border-radius: 9px;
+    color: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #287fe5;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #469cff;
+}
+
+.back {
+    display: block;
+    margin-top: 25px;
+    color: #4da6ff;
+    text-decoration: none;
+}
+
+#status {
+    margin-top: 20px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login">
+
+    <div class="logo">MRX AI</div>
+
+    <h1>Welcome Back</h1>
+
+    <p>Вход в аккаунт MRX AI</p>
+
+    <form id="loginForm">
+
+        <input
+            type="email"
+            placeholder="Email"
+            required
+        >
+
+        <input
+            type="password"
+            placeholder="Password"
+            required
+        >
+
+        <button type="submit">Sign In</button>
+
+    </form>
+
+    <div id="status"></div>
+
+    <a class="back" href="index.html">
+        ← Вернуться на главную
+    </a>
+
+</div>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("status").textContent =
+        "Демонстрация: авторизация пока не подключена.";
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRX AI — Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b14;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #26334b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #4da6ff;
+}
+
+header a {
+    color: #b9c4d8;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 650px;
+    margin: 70px auto;
+    padding: 20px;
+}
+
+.profile {
+    background: #111827;
+    border: 1px solid #26334b;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #1b4779;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    margin: 0 auto 20px;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #8ea0b9;
+    margin-bottom: 30px;
+}
+
+.field {
+    text-align: left;
+    margin: 20px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #8ea0b9;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    background: #080b14;
+    border: 1px solid #26334b;
+    border-radius: 9px;
+    color: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #287fe5;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #469cff;
+}
+
+.status {
+    color: #4da6ff;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MRX AI</div>
+    <a href="index.html">← Главная</a>
+</header>
+
+<div class="container">
+
+    <div class="profile">
+
+        <div class="avatar">👤</div>
+
+        <h1>My Profile</h1>
+        <p class="description">Добро пожаловать в MRX AI</p>
+
+        <div class="field">
+            <label>Имя пользователя</label>
+            <input id="username" placeholder="Введите имя">
+        </div>
+
+        <div class="field">
+            <label>О себе</label>
+            <input id="about" placeholder="Расскажите о себе">
+        </div>
+
+        <button onclick="saveProfile()">Сохранить</button>
+
+        <p class="status" id="status"></p>
+
+    </div>
+
+</div>
+
+<script>
+document.getElementById("username").value =
+    localStorage.getItem("mrx_name") || "";
+
+document.getElementById("about").value =
+    localStorage.getItem("mrx_about") || "";
+
+function saveProfile() {
+    const name = document.getElementById("username").value;
+    const about = document.getElementById("about").value;
+
+    localStorage.setItem("mrx_name", name);
+    localStorage.setItem("mrx_about", about);
+
+    document.getElementById("status").textContent =
+        "✓ Профиль сохранён!";
+}
+</script>
+
+</body>
+</html>

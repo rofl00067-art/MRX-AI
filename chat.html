@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRX AI — Chat</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080b14;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid #26334b;
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #4da6ff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header a {
+    color: #b9c4d8;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #8998ae;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.chat {
+    height: 400px;
+    background: #111827;
+    border: 1px solid #26334b;
+    border-radius: 15px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.message {
+    background: #1c2b42;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.bot {
+    border-left: 3px solid #4da6ff;
+}
+
+.user {
+    background: #174477;
+    margin-left: 50px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    background: #111827;
+    border: 1px solid #26334b;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+button {
+    background: #287fe5;
+    color: white;
+    border: none;
+    padding: 15px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #469cff;
+}
+
+.note {
+    color: #68758a;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MRX AI</div>
+    <a href="index.html">← На главную</a>
+</header>
+
+<div class="container">
+
+    <h1>MRX AI Assistant</h1>
+    <p class="subtitle">Твой интеллектуальный помощник</p>
+
+    <div class="chat" id="chat">
+        <div class="message bot">
+            Привет! Я MRX AI. Добро пожаловать!
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input id="message" placeholder="Напиши сообщение...">
+        <button onclick="sendMessage()">Отправить</button>
+    </div>
+
+    <p class="note">
+        MRX AI • AI Assistant
+    </p>
+
+</div>
+
+<script>
+function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    const message = document.createElement("div");
+    message.className = "message user";
+    message.textContent = text;
+
+    chat.appendChild(message);
+
+    const answer = document.createElement("div");
+    answer.className = "message bot";
+    answer.textContent =
+        "Сообщение получено! Подключение настоящего ИИ сделаем следующим этапом.";
+
+    chat.appendChild(answer);
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("message").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
